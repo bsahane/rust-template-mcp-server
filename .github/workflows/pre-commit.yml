@@ -32,3 +32,11 @@ jobs:
         run: >
           docker run --rm --volume "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1
           git /repo --redact --verbose
+      # Skipped in servers made from this template, which do not have the script.
+      - name: A server created from the template must build
+        if: hashFiles('.claude/skills/rust-mcp-server/scripts/new_server.py') != ''
+        run: |
+          python3 .claude/skills/rust-mcp-server/scripts/new_server.py demo-mcp "$RUNNER_TEMP/demo-mcp" --template "$PWD"
+          cd "$RUNNER_TEMP/demo-mcp"
+          cargo fmt --check
+          cargo check --locked --all-targets
