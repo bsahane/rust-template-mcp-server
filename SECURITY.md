@@ -4,7 +4,9 @@
 
 Do not open a public issue. Use **Report a vulnerability** on the repository's Security tab. Include the affected version, steps to reproduce, and the impact.
 
-We confirm receipt within 48 hours and give a first assessment within 5 working days. Critical issues are fixed first, high ones within 7 days, medium ones within 30. We then publish an advisory and credit you, unless you prefer otherwise.
+One person maintains this project, so please allow some time. The goal is a reply within a week and a first assessment within two. Serious problems are fixed first; there is no fixed deadline. If you hear nothing for two weeks, please add a comment to your report.
+
+Once a fix is released, an advisory is published that credits you, unless you prefer otherwise.
 
 Only the latest release is supported.
 
