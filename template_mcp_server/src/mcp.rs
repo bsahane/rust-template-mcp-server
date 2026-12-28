@@ -16,6 +16,7 @@ use rmcp::{
 };
 
 use crate::{
+    settings::Settings,
     tools::{
         code_review_tool::{generate_code_review_prompt, generate_code_review_prompt_tool_attr},
         multiply_tool::{multiply_numbers, multiply_numbers_tool_attr},
@@ -28,16 +29,12 @@ use crate::{
 #[derive(Clone)]
 pub struct TemplateMcpServer {
     tools: Arc<ToolRouter<Self>>,
-}
-
-impl Default for TemplateMcpServer {
-    fn default() -> Self {
-        Self::new()
-    }
+    /// For tools that need configuration; see `tools/README.md`.
+    pub settings: Arc<Settings>,
 }
 
 impl TemplateMcpServer {
-    pub fn new() -> Self {
+    pub fn new(settings: Arc<Settings>) -> Self {
         // Register new tools here, one line each.
         let tools = ToolRouter::new()
             .with_route((multiply_numbers_tool_attr(), multiply_numbers))
@@ -48,6 +45,7 @@ impl TemplateMcpServer {
             .with_route((get_redhat_logo_tool_attr(), get_redhat_logo));
         Self {
             tools: Arc::new(tools),
+            settings,
         }
     }
 }

@@ -90,7 +90,8 @@ pub fn build_app(
         local_login: Mutex::default(),
     });
 
-    let mut mcp = mcp_router(&settings, shutdown);
+    let server = TemplateMcpServer::new(settings.clone());
+    let mut mcp = mcp_router(server, &settings, shutdown);
     if settings.enable_auth {
         mcp = mcp.layer(middleware::from_fn_with_state(state.clone(), require_token));
     }
@@ -134,8 +135,11 @@ fn cookie_key(settings: &Settings) -> Key {
     Key::derive_from(secret.as_bytes())
 }
 
-fn mcp_router(settings: &Settings, shutdown: CancellationToken) -> Router<Arc<AppState>> {
-    let server = TemplateMcpServer::new();
+fn mcp_router(
+    server: TemplateMcpServer,
+    settings: &Settings,
+    shutdown: CancellationToken,
+) -> Router<Arc<AppState>> {
     if settings.mcp_transport_protocol == Transport::Sse {
         return sse::router(server, shutdown).with_state(());
     }
