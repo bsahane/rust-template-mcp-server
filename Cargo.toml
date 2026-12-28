@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.94"
 description = "A production-ready Rust template for Model Context Protocol (MCP) servers"
 license = "Apache-2.0"
+repository = "https://github.com/bsahane/rust-template-mcp-server"
 readme = "README.md"
 keywords = ["mcp", "template", "server", "axum", "rmcp"]
 publish = false

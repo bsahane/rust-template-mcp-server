@@ -11,6 +11,14 @@ A template for production [MCP](https://modelcontextprotocol.io/) servers: a Rus
 
 ## Quick start
 
+```bash
+git clone https://github.com/bsahane/rust-template-mcp-server.git
+```
+
+```bash
+cd rust-template-mcp-server
+```
+
 With Docker or Podman:
 
 ```bash
