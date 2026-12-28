@@ -130,14 +130,25 @@ The upstream version compared is commit `583039c`.
 
 ## Use it for your own server
 
-1. Choose a name. Replace `template-mcp-server` and `template_mcp_server` everywhere, including the folder:
+Create a copy under a new name. This needs Python 3 and renames everything, including the folders:
 
-   ```bash
-   grep -rIl --exclude-dir=.git --exclude-dir=target 'template[-_]mcp[-_]server' .
-   ```
+```bash
+python3 .claude/skills/rust-mcp-server/scripts/new_server.py weather-mcp ../weather-mcp
+```
 
-2. Remove the example tools you do not need, and replace the logo. It is a Red Hat trademark.
-3. [Add your tools](docs/tutorial.md).
+Then [add your tools](docs/tutorial.md) and remove the examples. The logo is a Red Hat trademark. Keep `NOTICE` and `LICENSE`.
+
+### With Claude Code
+
+The `rust-mcp-server` skill does the whole job: it creates a server, or ports one from Python, TypeScript or another language and compares the two. Open this repository in Claude Code and ask, for example:
+
+> Port the MCP server in ../my-python-server to Rust
+
+To use the skill in every project:
+
+```bash
+mkdir -p ~/.claude/skills && cp -R .claude/skills/rust-mcp-server ~/.claude/skills/
+```
 
 ## Documentation
 
