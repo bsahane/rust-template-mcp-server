@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.0] - 2026-12-28
 
 - Add a Claude Code skill and a script that create a new server, or port one, from this template
 - Tools can read the configuration through `self.settings`. `TemplateMcpServer::new` now takes the settings

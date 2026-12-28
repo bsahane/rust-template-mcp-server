@@ -68,7 +68,8 @@ def main() -> None:
             path.rename(path.with_name(new_name))
 
     cargo = root / "Cargo.toml"
-    cargo.write_text(re.sub(r"^repository = .*\n", "", cargo.read_text(), flags=re.M))
+    text = re.sub(r"^repository = .*\n", "", cargo.read_text(), flags=re.M)
+    cargo.write_text(re.sub(r"^version = .*", 'version = "0.1.0"', text, count=1, flags=re.M))
     (root / "CHANGELOG.md").write_text("# Changelog\n\n## [Unreleased]\n\nFirst version.\n")
     # Keep the parts of the README that describe the server, not the template.
     readme = root / "README.md"
