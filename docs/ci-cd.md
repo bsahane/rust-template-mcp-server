@@ -23,10 +23,10 @@ make lint test-all audit pre-commit
 1. Set `version` in `Cargo.toml`, run `cargo check` to update `Cargo.lock`, and add the changes to `CHANGELOG.md`.
 2. Merge, then push the matching tag, for example `v0.2.0`. The workflow stops if the tag and version differ.
 
-Check a published image:
+Check a published image. Its name is the repository in lowercase; the identity keeps the original spelling:
 
 ```bash
-cosign verify ghcr.io/OWNER/REPO:v0.2.0 \
+cosign verify ghcr.io/owner/repo:v0.2.0 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github.com/OWNER/REPO/'
 ```
