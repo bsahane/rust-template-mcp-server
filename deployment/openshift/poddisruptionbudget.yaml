@@ -1,0 +1,10 @@
+# Keeps one replica up while nodes are drained for updates.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: template-mcp-server
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: template-mcp-server

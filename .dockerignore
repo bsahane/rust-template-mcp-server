@@ -1,0 +1,8 @@
+# Used by Docker and, as there is no .containerignore, by Podman too.
+# An allowlist, so secrets and build output can never end up in an image layer.
+*
+!Cargo.toml
+!Cargo.lock
+!LICENSE
+!NOTICE
+!template_mcp_server

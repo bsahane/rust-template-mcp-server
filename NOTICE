@@ -1,0 +1,10 @@
+Template MCP Server (Rust)
+
+A Rust port of template-mcp-server by Red Hat Data and AI, licensed under the Apache License 2.0:
+https://github.com/redhat-data-and-ai/template-mcp-server
+
+The tool descriptions, environment variable names, repository layout, example clients and
+template_mcp_server/src/assets/redhat.png come from that project. The server was rewritten in Rust.
+
+Red Hat and the Red Hat logo are trademarks of Red Hat, Inc. The license does not grant
+permission to use them; replace the logo tool and its asset before you publish your own server.

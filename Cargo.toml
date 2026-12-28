@@ -1,0 +1,73 @@
+[package]
+name = "template-mcp-server"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+description = "A production-ready Rust template for Model Context Protocol (MCP) servers"
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["mcp", "template", "server", "axum", "rmcp"]
+publish = false
+
+# Same source tree as the Python template, instead of Cargo's default `src/`.
+[lib]
+path = "template_mcp_server/src/lib.rs"
+
+[[bin]]
+name = "template-mcp-server"
+path = "template_mcp_server/src/main.rs"
+
+[dependencies]
+axum = "0.8"
+axum-extra = { version = "0.12", features = ["cookie-key-expansion", "cookie-private"] }
+axum-server = { version = "0.9", features = ["tls-rustls-no-provider"] }
+base64 = "0.23"
+dotenvy = "0.15"
+futures = { version = "0.3", default-features = false, features = ["std"] }
+hyper = "1"
+hyper-util = { version = "0.1", features = ["tokio"] }
+metrics = "0.25"
+metrics-exporter-prometheus = { version = "0.19", default-features = false }
+open = "5"
+rand = "0.10"
+reqwest = { version = "0.13", default-features = false, features = ["form", "json", "query", "rustls"] }
+rmcp = { version = "3.17", features = ["transport-streamable-http-server"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "logging", "prefer-post-quantum", "std", "tls12"] }
+schemars = "1"
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+sqlx = { version = "0.9", default-features = false, features = ["json", "macros", "migrate", "postgres", "runtime-tokio", "tls-rustls-aws-lc-rs-native-roots"] }
+subtle = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+tokio-util = "0.7"
+tower = { version = "0.5", features = ["limit", "load-shed", "util"] }
+tower-http = { version = "0.7", features = ["catch-panic", "cors", "request-id", "set-header", "timeout", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+url = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+dbg_macro = "deny"
+expect_used = "warn"
+panic = "deny"
+todo = "deny"
+unwrap_used = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+# panic stays "unwind", so a panicking tool becomes an error instead of killing the server.
+
+# Stripping build-time macro libraries corrupts them with recent macOS linkers.
+[profile.release.build-override]
+strip = "none"

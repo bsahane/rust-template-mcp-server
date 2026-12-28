@@ -1,0 +1,26 @@
+# cargo deny check: known vulnerabilities, licenses, and where dependencies come from.
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+[bans]
+wildcards = "deny"
+# One TLS stack only; see main.rs.
+deny = ["openssl-sys", "ring"]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

@@ -1,0 +1,24 @@
+# `make deploy` sets MCP_HOST_ENDPOINT and SSO_CALLBACK_URL on the Deployment from the Route.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: template-mcp-server-config
+data:
+  ENVIRONMENT: production
+  LOG_LEVEL: INFO
+  MCP_TRANSPORT_PROTOCOL: http
+  # The Service name, for clients inside the cluster.
+  MCP_ALLOWED_HOSTS: template-mcp-server
+  # While this is "false", anyone who can reach the Route can call the tools. Before you add
+  # tools that touch real data, set it to "true" and fill in the settings below.
+  ENABLE_AUTH: "false"
+  SSO_CLIENT_ID: ""
+  SSO_AUTHORIZATION_URL: ""
+  SSO_TOKEN_URL: ""
+  SSO_INTROSPECTION_URL: ""
+  SSO_EXPECTED_AUDIENCE: ""
+  # An existing PostgreSQL database; these manifests do not create one.
+  POSTGRES_HOST: ""
+  POSTGRES_DB: mcp
+  POSTGRES_USER: mcp
+  POSTGRES_SSLMODE: verify-full

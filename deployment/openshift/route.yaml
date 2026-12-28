@@ -1,0 +1,19 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: template-mcp-server
+  annotations:
+    # The router's default of 30 seconds would cut off slow tools. The server stops at 60.
+    haproxy.router.openshift.io/timeout: 70s
+    # Per client address, in any 3 seconds.
+    haproxy.router.openshift.io/rate-limit-connections: "true"
+    haproxy.router.openshift.io/rate-limit-connections.rate-http: "300"
+spec:
+  to:
+    kind: Service
+    name: template-mcp-server
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

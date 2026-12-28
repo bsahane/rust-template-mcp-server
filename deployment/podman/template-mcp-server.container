@@ -1,0 +1,34 @@
+# Podman Quadlet: runs the server as a rootless systemd service (Podman 4.6 or later).
+# Setup steps are in docs/deployment.md.
+
+[Unit]
+Description=Template MCP Server
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Image=localhost/template-mcp-server:latest
+# Settings, as in .env.example. Keep the file private: chmod 600.
+EnvironmentFile=%h/.config/template-mcp-server.env
+Environment=MCP_HOST=0.0.0.0 MCP_PORT=5001
+# To keep a secret out of that file: podman secret create sso-client-secret -
+#Secret=sso-client-secret,type=env,target=SSO_CLIENT_SECRET
+PublishPort=127.0.0.1:5001:5001
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+PodmanArgs=--memory=256m --pids-limit=256
+HealthCmd=["/usr/local/bin/template-mcp-server", "--healthcheck"]
+HealthInterval=30s
+HealthTimeout=5s
+# Replace a hung server: stopping it lets Restart= start a new one.
+HealthOnFailure=kill
+# Longer than the server's own 25 second drain.
+StopTimeout=30
+
+[Service]
+Restart=always
+TimeoutStopSec=40
+
+[Install]
+WantedBy=default.target

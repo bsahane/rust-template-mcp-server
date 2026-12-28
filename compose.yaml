@@ -1,0 +1,65 @@
+# docker compose up --build                  the server alone
+# docker compose --profile auth up --build   the server with PostgreSQL, for ENABLE_AUTH=true
+#
+# Works the same with `podman compose`. Settings come from .env (see .env.example).
+
+services:
+  template-mcp-server:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/template-mcp-server:latest
+    env_file:
+      - .env
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "5001"
+      # Inside the compose network, whatever .env says for local runs.
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    ports:
+      # Only this machine can connect. Set BIND_ADDRESS=0.0.0.0 to open it to the network.
+      - "${BIND_ADDRESS:-127.0.0.1}:${MCP_PORT:-5001}:5001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/template-mcp-server", "--healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    # Longer than the server's own 25 second drain.
+    stop_grace_period: 30s
+    # Also covers PostgreSQL still starting: the server waits 30 seconds for it, then exits.
+    restart: unless-stopped
+
+  postgres:
+    profiles:
+      - auth
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mcp}
+      POSTGRES_USER: ${POSTGRES_USER:-mcp}
+      # The image refuses to start when this is empty.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports:
+      # For `make local`, which runs the server outside the compose network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

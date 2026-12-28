@@ -1,0 +1,19 @@
+# Only the router and pods in this namespace may connect.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: template-mcp-server
+spec:
+  podSelector:
+    matchLabels:
+      app: template-mcp-server
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              policy-group.network.openshift.io/ingress: ""
+        - podSelector: {}
+      ports:
+        - port: http
